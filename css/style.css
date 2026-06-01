@@ -1,0 +1,201 @@
+body {
+   /*font-family: 'Quicksand', sans-serif;*/
+ font-family: 'Poppins', sans-serif;
+}
+
+.allCommonButton{
+   background-color: #CD5D67 !important;  
+   color:#fff !important;
+}
+.btn-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:visited {
+background-color: #91171f !important;
+/*border-radius: 0;*/
+border:none;
+}
+
+input[type="text"] {
+   /* background-color: green;*/
+   border-radius: 0;
+}
+
+input[type="tel"] {
+   /* background-color: green;*/
+   border-radius: 0;
+}
+
+
+select {
+   /*-webkit-appearance: none;*/
+   /*-moz-appearance: none;*/
+   /*appearance: none;
+   background-image: url(...);  */
+    border-radius: 0;
+   /*background-color: red;*/
+}
+
+.borderless tr, .borderless td, .borderless th {
+    border: none !important;
+   }
+
+
+
+     /* Fix Select2 height to match Bootstrap 4 form-control */
+.select2-container .select2-selection--single {
+   height: 38px !important;  /* Match Bootstrap 4 input height */
+   padding: 6px 12px;
+   border: 1px solid #ced4da;
+   border-radius: 4px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+   line-height: 24px; /* vertical centering */
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+   height: 36px; /* align arrow height */
+   right: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== SIDEBAR BASE ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden */
+    width: 250px;
+    height: 100%;
+    background: #343a40;
+    transition: 0.3s;
+    z-index: 999;
+}
+
+/* ===== OPEN STATE ===== */
+body.sidebar-open .sidebar {
+    left: 0;
+}
+
+/* ===== OVERLAY (click outside to close) ===== */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 998;
+    display: none;
+}
+
+body.sidebar-open .sidebar-overlay {
+    display: block;
+}
+
+
+
+
+
+
+
+/* ===== GLOBAL DATATABLE STYLE ===== */
+
+/* table responsive */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* compact table */
+.table-sm th,
+.table-sm td {
+    white-space: nowrap;
+}
+
+/* ===== SEARCH (TOP RIGHT) ===== */
+.dataTables_filter {
+    text-align: right !important;
+    margin-bottom: 5px;
+}
+
+.dataTables_filter label {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+}
+
+.dataTables_filter label span {
+    display: none; /* hide "Search" text */
+}
+
+.dataTables_filter input {
+    width: 140px !important;
+    height: 30px;
+    font-size: 13px;
+    padding: 4px 6px;
+}
+
+/* ===== PAGINATION RIGHT ===== */
+.dataTables_wrapper .row:last-child {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dataTables_paginate {
+    margin-left: auto !important;
+}
+
+.dataTables_wrapper .pagination {
+    justify-content: flex-end !important;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    .dataTables_filter input {
+        width: 110px !important;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper .row:last-child {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .dataTables_paginate {
+        width: 100%;
+        text-align: right;
+    }
+
+    .dataTables_paginate .page-link {
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+
+    .table-sm {
+        font-size: 12px;
+        min-width: 700px;
+    }
+
+
+
+
+
+}
+
+
+
+
