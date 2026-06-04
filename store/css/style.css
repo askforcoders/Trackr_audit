@@ -1,0 +1,38 @@
+body {
+   /*font-family: 'Quicksand', sans-serif;*/
+ font-family: 'Poppins', sans-serif;
+}
+
+.allCommonButton{
+   background-color: #CD5D67 !important;  
+   color:#fff !important;
+}
+.btn-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:visited {
+background-color: #c3922e !important;
+/*border-radius: 0;*/
+border:none;
+}
+
+input[type="text"] {
+   /* background-color: green;*/
+   border-radius: 0;
+}
+
+input[type="tel"] {
+   /* background-color: green;*/
+   border-radius: 0;
+}
+
+
+select {
+   /*-webkit-appearance: none;*/
+   /*-moz-appearance: none;*/
+   /*appearance: none;
+   background-image: url(...);  */
+    border-radius: 0;
+   /*background-color: red;*/
+}
+
+.borderless tr, .borderless td, .borderless th {
+    border: none !important;
+   }

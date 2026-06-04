@@ -1,0 +1,7 @@
+"Question ID",Department,Question,"Observation (Yes/No)","Repetitive (Yes/No)",Marks,"Max Marks","HO Dependency (Yes/No)",Remark
+<br />
+<b>Fatal error</b>:  Uncaught mysqli_sql_exception: Unknown column 'qa.q_code' in 'field list' in C:\xampp\htdocs\soumitra\trackr_audit_old\audit\controllers\ajax\ajax_download_audit_excel.php:36
+Stack trace:
+#0 C:\xampp\htdocs\soumitra\trackr_audit_old\audit\controllers\ajax\ajax_download_audit_excel.php(36): mysqli_query(Object(mysqli), '\r\nSELECT qa.id,...')
+#1 {main}
+  thrown in <b>C:\xampp\htdocs\soumitra\trackr_audit_old\audit\controllers\ajax\ajax_download_audit_excel.php</b> on line <b>36</b><br />

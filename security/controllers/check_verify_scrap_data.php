@@ -1,0 +1,19 @@
+<?php
+
+include '../includes/check.php';
+$date=date('Y-m-d');
+$cur_time=date("Y-m-d H:i:s");
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Decode allowed IDs
+    $allowedIds = isset($_POST['allowed_ids']) ? json_decode($_POST['allowed_ids'], true) : [];
+    $emp_code = isset($_POST['entered_text']) ? $_POST['entered_text'] : '';
+
+  
+        foreach ($allowedIds as $id) {
+            echo "<li>ID: $id</li>";
+            echo "UPDATE `scrap_records` SET `settled_on`='$date',`s3`='$emp_code' WHERE id='$id'";
+            mysqli_query($conn,"UPDATE `scrap_records` SET `s3_created_on`='$cur_time',`s3`='$emp_code',`status`='3' WHERE id='$id'");
+        }
+    }
+    header("Location: ../views/scrap.php");
+?>

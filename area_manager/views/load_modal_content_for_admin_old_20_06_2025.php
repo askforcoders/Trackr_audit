@@ -1,0 +1,407 @@
+<?php
+include '../includes/check.php';
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['modal_id'])) {
+    $modal_id = intval($_POST['modal_id']);
+
+    switch ($modal_id) {
+
+
+        case 8: // Load all store contacts
+            $sql = "SELECT id, store_name,region,`zone`, store_mobile_number, store_mail_id FROM stores WHERE `status` = 1 ORDER BY `store_name` ASC";
+            $result = mysqli_query($conn, $sql);
+            if (mysqli_num_rows($result) > 0) {
+                ?>
+                <h4>?? All Stores Contact List</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm" id="storeTable">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Store Name</th>
+                                <th>Region</th>
+                                <th>Zone</th>
+                                <th>Contact NO</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php 
+                            $c = 1;
+                            while ($row = mysqli_fetch_assoc($result)) { ?>
+                                <tr>
+                                    <td><?= $c++; ?></td>
+                                    <td><?= htmlspecialchars($row['store_name']); ?></td>
+                                    <td><?= htmlspecialchars($row['region']); ?></td>
+                                    <td><?= htmlspecialchars($row['zone']); ?></td>
+                                    <td><?= htmlspecialchars($row['store_mobile_number']); ?></td>
+                                    <td><?= htmlspecialchars($row['store_mail_id']); ?></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
+                </div>
+
+                <script>
+                $(document).ready(function () {
+                    $('#storeTable').DataTable({
+                        pageLength: 10,
+                        lengthChange: false
+                    });
+                });
+                </script>
+                <?php
+            } else {
+                echo "<p class='text-danger'>No stores found.</p>";
+            }
+            exit;
+
+        case 4: // SOP 10 Commandments
+            ?>
+            <h4 class="mb-4">?? SOP 10 Commandments</h4>
+            <div class="container">
+                <div class="row">
+                    <?php 
+                    $languages = ["Hindi", "Odiya", "Kannada", "English", "Tamil", "Bengali", "Telugu", "Malayalam", "Assamese"];
+                    foreach ($languages as $lang) { ?>
+                        <div class="col-md-4 mb-4">
+                            <div class="card text-center shadow-sm" style="cursor:pointer;" onclick="loadFiles('<?php echo $lang; ?>')">
+                                <div class="card-body" style="background-color:#91171f; color:#fff;">
+                                    <h3 class="card-title" style="font-family: 'Limelight', serif;"><b><?php echo $lang; ?></b></h3>
+                                </div>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>
+            </div>
+
+            <!-- PDF Modal -->
+            <div class="modal fade" id="pdfModal" tabindex="-1" role="dialog" aria-labelledby="pdfModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl" role="document">
+                    <div class="modal-content" style='background-color:#450b0f; color:#fff; padding: 20px;'>
+                        <div class="modal-body">
+                            <div class="row" id="fileList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function loadFiles(language) {
+                    $.ajax({
+                        url: '../controllers/ajax/ajax_fetch_sop_files.php',
+                        type: 'POST',
+                        data: { language: language },
+                        success: function(response) {
+                            $('#fileList').html(response);
+                            $('#pdfModal').modal('show');
+                        }
+                    });
+                }
+            </script>
+            <?php
+            exit;
+            case 5: // Escalation Matrix
+                $dir = "../../store/pdfs/escalation_matrix_pdfs";
+            
+                ?>
+                <h4 class="mb-4">?? Escalation Matrix PDFs</h4>
+                <div class="container">
+                    <div class="row">
+                        <?php
+                        if (is_dir($dir)) {
+                            $files = scandir($dir);
+                            $count = 1;
+            
+                            foreach ($files as $file) {
+                                if ($file !== "." && $file !== ".." && $file !== "index.php") {
+                                    $filePath = $dir . "/" . $file;
+            
+                                    echo '<div class="col-md-4 mb-4">
+                                        <div class="card text-center shadow-sm" style="cursor:pointer;">
+                                            <div class="card-body carback">
+                                                <h5 class="card-title limelight-regular pt-2">
+                                                    <a href="' . $filePath . '" target="_blank">'
+                                                        . htmlspecialchars(pathinfo($file, PATHINFO_FILENAME)) .
+                                                    '</a>
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    </div>';
+                                    $count++;
+                                }
+                            }
+                        } else {
+                            echo "<div class='col-12'><p class='text-danger'>Directory not found!</p></div>";
+                        }
+                        ?>
+                    </div>
+                </div>
+            
+                <link href="https://fonts.googleapis.com/css2?family=Limelight&display=swap" rel="stylesheet">
+                <style>
+                    .carback {
+                        background-color: #91171f;
+                        color: #ffff;
+                    }
+                    .limelight-regular {
+                        font-family: "Limelight", serif;
+                        font-weight: 400;
+                        font-style: normal;
+                    }
+                    a{
+                        color:#fff;
+                    }
+                </style>
+                <?php
+                 exit;
+                case 2: // Show Image
+                    $imagePath = "../../store/img/design_7.jpg";
+                    ?>
+                    <!-- <h4 class="mb-4"> All Tracker</h4> -->
+                    <div class="text-center">
+                        <img src="<?= $imagePath; ?>" alt="Escalation Matrix" class="img-fluid" style="max-width: 80%; border: 3px solid #91171f; border-radius: 10px; box-shadow: 2px 2px 12px rgba(0,0,0,0.2);">
+                    </div>
+                    <?php
+                    exit;
+                    case 7: // Show Image for Case 7
+                        $imagePath = "../../store/img/design_6.jpg"; // Change the path as per your image location
+                        ?>
+               
+
+
+<style>
+     .dashboard-container {
+            border: 2px solid darkred;
+            border-radius: 10px;
+            padding: 05px 5px;
+            /* margin: 05px auto; */
+            max-width: 1100px;
+            background-color: white;
+        }
+
+
+    .scroll-wrapper {
+      position: relative;
+      height: 540px;
+      margin: 0 auto;
+    }
+
+    .scroll-section {
+      overflow-x: scroll;
+      overflow-y: hidden;
+      padding: 40px 0;
+      height: 100%;
+      user-select: none;
+      cursor: grab;
+      scroll-behavior: smooth;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .scroll-section::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-track {
+      display: flex;
+      gap: 30px;
+      padding: 10px 30px;
+      width: max-content;
+    }
+
+    .report-card {
+      flex: 0 0 auto;
+      width: 280px;
+      height: 460px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(255, 64, 64, 0.1);
+      text-align: center;
+      padding: 40px 20px;
+      transition: box-shadow 0.2s;
+    }
+
+    .report-card:hover {
+      box-shadow: 0 12px 28px rgba(116, 29, 29, 0.1);
+    }
+
+    .report-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      /* background: #ccc; */
+      margin-bottom: 20px;
+    }
+
+    .report-card h4 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .report-card p {
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .gradient-left,
+    .gradient-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100px;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: #666;
+    }
+
+    .gradient-left {
+      left: 0;
+      background: linear-gradient(to right,#fffbfb, rgba(245,248,251,0));
+    }
+
+    .gradient-right {
+      right: 0;
+      background: linear-gradient(to left, #fffbfb, rgba(245,248,251,0));
+    }
+</style>
+ <div class="container dashboard-container text-center">
+<?php
+  echo "<h4 align='center' style='color:#CD5D67'><b>Operation Dashboard</b></h4>";
+
+
+$dummyData = [
+  ["month" => "April - 2025", "percentage" => "90%", "summary" => "Sales exceeded forecast.", "link" => "https://docs.google.com/spreadsheets/d/1XJAAmhIZbrZ8Wpft4PLDjeM2HgiTpx2qAU-EgloEkPo/edit?usp=sharing"],
+  ["month" => "May - 2025", "percentage" => "75%", "summary" => "Stable growth recorded.", "link" => "https://docs.google.com/spreadsheets/d/16cgJPKAQCvzHQAeEzZ4VWo50eFRRrKQVGoFxUDmhjsQ/edit?usp=sharing"],
+  ["month" => "June - 2025", "percentage" => "65%", "summary" => "Minor dip in revenue.", "link" => "https://docs.google.com/spreadsheets/d/1_OFJhOm3Z_nWQf7-0KJ8odezVb8Xf5I8s9FotcIdrhE/edit?usp=sharing"],
+  ["month" => "July - 2025", "percentage" => "80%", "summary" => "Recovery and steady rise.", "link" => "https://docs.google.com/spreadsheets/d/1DoMzXXJomH1fcXz_8JJXIoAwXygPvZZB5iRaEFia20M/edit?usp=sharing"],
+  ["month" => "August - 2025", "percentage" => "50%", "summary" => "Holiday impact observed.", "link" => "https://docs.google.com/spreadsheets/d/16cgJPKAQCvzHQAeEzZ4VWo50eFRRrKQVGoFxUDmhjsQ/edit?usp=sharing"],
+  ["month" => "September - 2025", "percentage" => "70%", "summary" => "Back on track.", "link" => "https://docs.google.com/spreadsheets/d/1IfuHzkzI9IaTYljazhhmPHubejqq1kz6OrzRoIjObs4/edit?usp=sharing"],
+  ["month" => "October - 2025", "percentage" => "85%", "summary" => "Festive season boost.", "link" => "https://docs.google.com/spreadsheets/d/1S0iT0YW-k5v7im8MFBHGiP4AeDLwSTSVdKLSkJTg_fc/edit?usp=sharing"],
+  ["month" => "November - 2025", "percentage" => "95%", "summary" => "Highest conversion rate.", "link" => "https://docs.google.com/spreadsheets/d/17gxaCB_EKkUznkNfNOJKP1uItO4gMBnaukBkJ5SAGBA/edit?usp=sharing"],
+  ["month" => "December - 2025", "percentage" => "60%", "summary" => "Year-end inventory.", "link" => "https://docs.google.com/spreadsheets/d/1l9W8H00TxD-TZLlTLzmVMBM94vDesCP3W_MlXp-hk44/edit?usp=sharing"],
+  ["month" => "January - 2026", "percentage" => "88%", "summary" => "New year momentum.", "link" => "https://docs.google.com/spreadsheets/d/1Tvbq5QuWQ4UqWshAOIcDKVDCw_4wh1_OFPAKiRJDQ2M/edit?usp=sharing"],
+  ["month" => "February - 2026", "percentage" => "78%", "summary" => "Short month impact.", "link" => "https://docs.google.com/spreadsheets/d/1JzGAbo0_vsrquglXSt-wSQ5PVN-QRhQE7bT5P123kow/edit?usp=sharing"],
+  ["month" => "March - 2026", "percentage" => "92%", "summary" => "Strong Q4 finish.", "link" => "https://docs.google.com/spreadsheets/d/1wL9Zf-XcHgQf_pi1VurcPpf9hxnpbgcDcHGSPE9KGvI/edit?usp=sharing"]
+];
+?>
+
+
+<div class="row">
+    <div class="col-12 scroll-wrapper">
+      <div class="gradient-left"><</div>
+      <div class="gradient-right">></div>
+
+      <div class="scroll-section" id="scrollSection">
+        <div class="card-track" id="cardTrack">
+          <?php foreach ($dummyData as $item): ?>
+
+  <a href="<?= htmlspecialchars($item['link']) ?>" target="_blank" class="text-dark text-decoration-none">
+    <div class="report-card">
+      <img src="../../store/img/statistics.png" />
+      <h4><b><?= htmlspecialchars($item['percentage']) ?></b></h4>
+      <p><b><?= htmlspecialchars($item['month']) ?></b></p>
+      <p><?= htmlspecialchars($item['summary']) ?></p>
+    </div>
+  </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+const scrollContainer = document.getElementById("scrollSection");
+let isDown = false;
+let startX, scrollLeft;
+let scrollSpeed = 0;
+
+scrollContainer.addEventListener("mousedown", (e) => {
+  isDown = true;
+  startX = e.pageX - scrollContainer.offsetLeft;
+  scrollLeft = scrollContainer.scrollLeft;
+});
+
+scrollContainer.addEventListener("mouseup", () => isDown = false);
+scrollContainer.addEventListener("mouseleave", () => {
+  isDown = false;
+  scrollSpeed = 0;
+});
+
+scrollContainer.addEventListener("mousemove", (e) => {
+  if (!isDown) {
+    const bounds = scrollContainer.getBoundingClientRect();
+    const x = e.clientX - bounds.left;
+    const width = bounds.width;
+    scrollSpeed = (x < width * 0.25) ? -30 : (x > width * 0.75) ? 30 : 0;
+    return;
+  }
+  const x = e.pageX - scrollContainer.offsetLeft;
+  const walk = (x - startX) * 1.5;
+  scrollContainer.scrollLeft = scrollLeft - walk;
+});
+
+scrollContainer.addEventListener("touchstart", (e) => {
+  startX = e.touches[0].pageX;
+  scrollLeft = scrollContainer.scrollLeft;
+});
+
+scrollContainer.addEventListener("touchmove", (e) => {
+  const x = e.touches[0].pageX;
+  const walk = (x - startX) * 1.5;
+  scrollContainer.scrollLeft = scrollLeft - walk;
+});
+
+function autoScrollLoop() {
+  if (!isDown && scrollSpeed !== 0) {
+    scrollContainer.scrollLeft += scrollSpeed;
+  }
+  requestAnimationFrame(autoScrollLoop);
+}
+autoScrollLoop();
+
+})();
+</script>
+
+<!-- mycode end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        <?php
+                        exit;
+                        case 3: // Show Image for Case 3
+                            $imagePath = "../../store/img/design_8.jpg"; // Change the path if your image name/location is different
+                            ?>
+                            <!-- <h4 class="mb-4"> Design Image Preview</h4> -->
+                            <div class="text-center">
+                                <img src="<?= $imagePath; ?>" alt="Design Image" class="img-fluid" style="max-width: 80%; border: 3px solid #91171f; border-radius: 10px; box-shadow: 2px 2px 12px rgba(0,0,0,0.2);">
+                            </div>
+                            <?php
+                            exit;
+        default:
+            echo "<div class='text-muted text-center p-5'>Coming Soon</div>";
+            exit;
+    }
+}
+?>
